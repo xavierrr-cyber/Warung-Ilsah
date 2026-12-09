@@ -193,25 +193,17 @@
       min-width: 0;
     }
 
-    .item-thumb,
     .item-emoji {
-      width: 64px;
-      height: 64px;
+      width: 56px;
+      height: 56px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #222630;
-      flex-shrink: 0;
-    }
-
-    .item-thumb {
-      object-fit: cover;
-    }
-
-    .item-emoji {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
+      font-size: 1.45rem;
+      flex-shrink: 0;
     }
 
     .item-info h3 {
@@ -451,53 +443,53 @@
     const PHONE_NUMBER = "60143516035";
 
     const menuItems = [
-      { id: "c1", cat: "chicken", img: "Screenshot_20261210-004343~2.jpg", name: "Ayam Gunting IFC", desc: "Large crispy fried chicken cutlets", price: 11.00 },
-      { id: "c2", cat: "chicken", img: "Screenshot_20261210-004407~2.jpg", name: "Ayam Goreng (Drumstick)", desc: "Crispy golden fried drumstick", price: 3.80 },
-      { id: "c3", cat: "chicken", img: "Screenshot_20261210-004425~2.jpg", name: "Ayam Goreng (Thigh)", desc: "Juicy crispy fried thigh", price: 4.80 },
+      { id: "c1", cat: "chicken", icon: "🍗", name: "Ayam Gunting IFC", desc: "Large crispy fried chicken cutlets", price: 11.00 },
+      { id: "c2", cat: "chicken", icon: "🍗", name: "Ayam Goreng (Drumstick)", desc: "Crispy golden fried drumstick", price: 3.80 },
+      { id: "c3", cat: "chicken", icon: "🍗", name: "Ayam Goreng (Thigh)", desc: "Juicy crispy fried thigh", price: 4.80 },
 
-      { id: "r1", cat: "rice", img: "Screenshot_20261210-004436~2.jpg", name: "Nasi Ayam Crispy", desc: "Crispy chicken + sambal goreng padu", price: 9.50 },
-      { id: "r2", cat: "rice", img: "Screenshot_20261210-004442~2.jpg", name: "Nasi Lemak Biasa", desc: "Fragrant coconut rice with sambal padu", price: 6.00 },
-      { id: "r3", cat: "rice", img: "Screenshot_20261210-004446~2.jpg", name: "Nasi Lemak Ayam Goreng", desc: "Nasi lemak served with crispy fried chicken", price: 9.50 },
-      { id: "r4", cat: "rice", img: "Screenshot_20261210-004455~2.jpg", name: "Ayam Penyet Sambal Belacan", desc: "Smashed fried chicken with spicy sambal belacan", price: 13.00 },
-      { id: "r5", cat: "rice", img: "Screenshot_20261210-004501~2.jpg", name: "Rojak Mee", desc: "Classic rojak mee with crispy chicken", price: 8.00 },
+      { id: "r1", cat: "rice", icon: "🍛", name: "Nasi Ayam Crispy", desc: "Crispy chicken + sambal goreng padu", price: 9.50 },
+      { id: "r2", cat: "rice", icon: "🍛", name: "Nasi Lemak Biasa", desc: "Fragrant coconut rice with sambal padu", price: 6.00 },
+      { id: "r3", cat: "rice", icon: "🍛", name: "Nasi Lemak Ayam Goreng", desc: "Nasi lemak served with crispy fried chicken", price: 9.50 },
+      { id: "r4", cat: "rice", icon: "🍛", name: "Ayam Penyet Sambal Belacan", desc: "Smashed fried chicken with spicy sambal belacan", price: 13.00 },
+      { id: "r5", cat: "rice", icon: "🍜", name: "Rojak Mee", desc: "Classic rojak mee with crispy chicken", price: 8.00 },
 
-      { id: "b1", cat: "burger", img: "Screenshot_20261210-004401~2.jpg", name: "Burger Klasik - Benjo", desc: "Biasa RM4.00 | Special RM5.00", variants: [{ label: "+ Biasa", price: 4.00 }, { label: "+ Special", price: 5.00 }] },
-      { id: "b2", cat: "burger", img: "Screenshot_20261210-004401~2.jpg", name: "Burger Klasik - Ayam", desc: "Biasa RM5.00 | Special RM6.50 | Double RM8.50", variants: [{ label: "+ Biasa", price: 5.00 }, { label: "+ Special", price: 6.50 }, { label: "+ Double", price: 8.50 }] },
-      { id: "b3", cat: "burger", img: "Screenshot_20261210-004401~2.jpg", name: "Burger Klasik - Daging", desc: "Biasa RM5.00 | Special RM6.50 | Double RM8.50", variants: [{ label: "+ Biasa", price: 5.00 }, { label: "+ Special", price: 6.50 }, { label: "+ Double", price: 8.50 }] },
-      { id: "b4", cat: "burger", img: "Screenshot_20261210-004348~2.jpg", name: "Burger Ayam Crispy", desc: "Regular RM7.00 | Double RM9.00 | Special RM12.00", variants: [{ label: "+ Regular", price: 7.00 }, { label: "+ Double", price: 9.00 }, { label: "+ Special", price: 12.00 }] },
-      { id: "b5", cat: "burger", name: "Add On: Cheese Sauce", desc: "Extra creamy cheese sauce for any burger", price: 1.00 },
+      { id: "b1", cat: "burger", icon: "🍔", name: "Burger Klasik - Benjo", desc: "Biasa RM4.00 | Special RM5.00", variants: [{ label: "+ Biasa", price: 4.00 }, { label: "+ Special", price: 5.00 }] },
+      { id: "b2", cat: "burger", icon: "🍔", name: "Burger Klasik - Ayam", desc: "Biasa RM5.00 | Special RM6.50 | Double RM8.50", variants: [{ label: "+ Biasa", price: 5.00 }, { label: "+ Special", price: 6.50 }, { label: "+ Double", price: 8.50 }] },
+      { id: "b3", cat: "burger", icon: "🍔", name: "Burger Klasik - Daging", desc: "Biasa RM5.00 | Special RM6.50 | Double RM8.50", variants: [{ label: "+ Biasa", price: 5.00 }, { label: "+ Special", price: 6.50 }, { label: "+ Double", price: 8.50 }] },
+      { id: "b4", cat: "burger", icon: "🍔", name: "Burger Ayam Crispy", desc: "Regular RM7.00 | Double RM9.00 | Special RM12.00", variants: [{ label: "+ Regular", price: 7.00 }, { label: "+ Double", price: 9.00 }, { label: "+ Special", price: 12.00 }] },
+      { id: "b5", cat: "burger", icon: "🧀", name: "Add On: Cheese Sauce", desc: "Extra creamy cheese sauce for any burger", price: 1.00 },
 
-      { id: "s1", cat: "signature", img: "Screenshot_20261210-004528~2.jpg", name: "Mojito", desc: "Refreshing signature cooler", price: 5.50 },
-      { id: "s2", cat: "signature", img: "Screenshot_20261210-004528~2.jpg", name: "Calamansi Soda", desc: "Zesty calamansi sparkling drink", price: 5.00 },
-      { id: "s3", cat: "signature", img: "Screenshot_20261210-004528~2.jpg", name: "Grape Soda", desc: "Chilled sparkling grape", price: 5.00 },
-      { id: "s4", cat: "signature", img: "Screenshot_20261210-004528~2.jpg", name: "Orange Soda", desc: "Chilled sparkling orange", price: 5.00 },
-      { id: "s5", cat: "signature", img: "Screenshot_20261210-004528~2.jpg", name: "Milo Cincau Kaw", desc: "Rich Milo topped with grass jelly", price: 5.00 },
+      { id: "s1", cat: "signature", icon: "🍹", name: "Mojito", desc: "Refreshing signature cooler", price: 5.50 },
+      { id: "s2", cat: "signature", icon: "🍹", name: "Calamansi Soda", desc: "Zesty calamansi sparkling drink", price: 5.00 },
+      { id: "s3", cat: "signature", icon: "🍹", name: "Grape Soda", desc: "Chilled sparkling grape", price: 5.00 },
+      { id: "s4", cat: "signature", icon: "🍹", name: "Orange Soda", desc: "Chilled sparkling orange", price: 5.00 },
+      { id: "s5", cat: "signature", icon: "🥤", name: "Milo Cincau Kaw", desc: "Rich Milo topped with grass jelly", price: 5.00 },
 
-      { id: "d1", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Kopi", desc: "Panas RM2.50 | Sejuk RM3.50", hot: 2.50, cold: 3.50 },
-      { id: "d2", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Kopi 'O'", desc: "Panas RM2.00 | Sejuk RM3.00", hot: 2.00, cold: 3.00 },
-      { id: "d3", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Teh", desc: "Panas RM2.50 | Sejuk RM3.50", hot: 2.50, cold: 3.50 },
-      { id: "d4", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Teh 'O'", desc: "Panas RM2.00 | Sejuk RM2.50", hot: 2.00, cold: 2.50 },
-      { id: "d5", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Teh Tarik", desc: "Panas RM2.50 | Sejuk RM3.50", hot: 2.50, cold: 3.50 },
-      { id: "d6", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Teh 'C'", desc: "Panas RM2.50 | Sejuk RM3.00", hot: 2.50, cold: 3.00 },
-      { id: "d7", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Teh Halia", desc: "Panas RM3.00", hot: 3.00 },
-      { id: "d8", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Nescafe 'O'", desc: "Panas RM2.00 | Sejuk RM3.00", hot: 2.00, cold: 3.00 },
-      { id: "d9", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Nescafe", desc: "Panas RM2.50 | Sejuk RM3.50", hot: 2.50, cold: 3.50 },
-      { id: "d10", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Nestum", desc: "Panas RM3.00 | Sejuk RM3.50", hot: 3.00, cold: 3.50 },
-      { id: "d11", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Horlicks", desc: "Panas RM3.00 | Sejuk RM3.50", hot: 3.00, cold: 3.50 },
-      { id: "d12", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Milo 'O'", desc: "Panas RM2.50 | Sejuk RM3.00", hot: 2.50, cold: 3.00 },
-      { id: "d13", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Milo", desc: "Panas RM3.00 | Sejuk RM3.50", hot: 3.00, cold: 3.50 },
-      { id: "d14", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Cincau (Sejuk)", desc: "Chilled grass jelly drink", price: 3.00 },
-      { id: "d15", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Cincau Susu (Sejuk)", desc: "Grass jelly with milk", price: 3.50 },
-      { id: "d16", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Bandung (Sejuk)", desc: "Rose syrup milk drink", price: 3.00 },
-      { id: "d17", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Bandung Cincau (Sejuk)", desc: "Bandung with grass jelly", price: 3.50 },
-      { id: "d18", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Bandung Laici (Sejuk)", desc: "Bandung with lychee", price: 3.50 },
-      { id: "d19", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Bandung Special (Sejuk)", desc: "Special house bandung", price: 4.00 },
-      { id: "d20", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Lemon", desc: "Panas RM2.50 | Sejuk RM3.00", hot: 2.50, cold: 3.00 },
-      { id: "d21", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Lemon Sui", desc: "Panas RM3.00 | Sejuk RM3.50", hot: 3.00, cold: 3.50 },
-      { id: "d22", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Kitchai", desc: "Panas RM2.50 | Sejuk RM3.50", hot: 2.50, cold: 3.50 },
-      { id: "d23", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Sirap (Sejuk)", desc: "Chilled rose syrup", price: 2.00 },
-      { id: "d24", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Sirap Limau (Sejuk)", desc: "Rose syrup with lime", price: 3.00 },
-      { id: "d25", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Chinese Teh (Sejuk)", desc: "Iced Chinese tea", price: 0.50 }
+      { id: "d1", cat: "drinks", icon: "☕", name: "Kopi", desc: "Panas RM2.50 | Sejuk RM3.50", hot: 2.50, cold: 3.50 },
+      { id: "d2", cat: "drinks", icon: "☕", name: "Kopi 'O'", desc: "Panas RM2.00 | Sejuk RM3.00", hot: 2.00, cold: 3.00 },
+      { id: "d3", cat: "drinks", icon: "🍵", name: "Teh", desc: "Panas RM2.50 | Sejuk RM3.50", hot: 2.50, cold: 3.50 },
+      { id: "d4", cat: "drinks", icon: "🍵", name: "Teh 'O'", desc: "Panas RM2.00 | Sejuk RM2.50", hot: 2.00, cold: 2.50 },
+      { id: "d5", cat: "drinks", icon: "🍵", name: "Teh Tarik", desc: "Panas RM2.50 | Sejuk RM3.50", hot: 2.50, cold: 3.50 },
+      { id: "d6", cat: "drinks", icon: "🍵", name: "Teh 'C'", desc: "Panas RM2.50 | Sejuk RM3.00", hot: 2.50, cold: 3.00 },
+      { id: "d7", cat: "drinks", icon: "🍵", name: "Teh Halia", desc: "Panas RM3.00", hot: 3.00 },
+      { id: "d8", cat: "drinks", icon: "☕", name: "Nescafe 'O'", desc: "Panas RM2.00 | Sejuk RM3.00", hot: 2.00, cold: 3.00 },
+      { id: "d9", cat: "drinks", icon: "☕", name: "Nescafe", desc: "Panas RM2.50 | Sejuk RM3.50", hot: 2.50, cold: 3.50 },
+      { id: "d10", cat: "drinks", icon: "🥤", name: "Nestum", desc: "Panas RM3.00 | Sejuk RM3.50", hot: 3.00, cold: 3.50 },
+      { id: "d11", cat: "drinks", icon: "🥤", name: "Horlicks", desc: "Panas RM3.00 | Sejuk RM3.50", hot: 3.00, cold: 3.50 },
+      { id: "d12", cat: "drinks", icon: "🥤", name: "Milo 'O'", desc: "Panas RM2.50 | Sejuk RM3.00", hot: 2.50, cold: 3.00 },
+      { id: "d13", cat: "drinks", icon: "🥤", name: "Milo", desc: "Panas RM3.00 | Sejuk RM3.50", hot: 3.00, cold: 3.50 },
+      { id: "d14", cat: "drinks", icon: "🧊", name: "Cincau (Sejuk)", desc: "Chilled grass jelly drink", price: 3.00 },
+      { id: "d15", cat: "drinks", icon: "🧊", name: "Cincau Susu (Sejuk)", desc: "Grass jelly with milk", price: 3.50 },
+      { id: "d16", cat: "drinks", icon: "🧊", name: "Bandung (Sejuk)", desc: "Rose syrup milk drink", price: 3.00 },
+      { id: "d17", cat: "drinks", icon: "🧊", name: "Bandung Cincau (Sejuk)", desc: "Bandung with grass jelly", price: 3.50 },
+      { id: "d18", cat: "drinks", icon: "🧊", name: "Bandung Laici (Sejuk)", desc: "Bandung with lychee", price: 3.50 },
+      { id: "d19", cat: "drinks", icon: "🧊", name: "Bandung Special (Sejuk)", desc: "Special house bandung", price: 4.00 },
+      { id: "d20", cat: "drinks", icon: "🍋", name: "Lemon", desc: "Panas RM2.50 | Sejuk RM3.00", hot: 2.50, cold: 3.00 },
+      { id: "d21", cat: "drinks", icon: "🍋", name: "Lemon Sui", desc: "Panas RM3.00 | Sejuk RM3.50", hot: 3.00, cold: 3.50 },
+      { id: "d22", cat: "drinks", icon: "🍋", name: "Kitchai", desc: "Panas RM2.50 | Sejuk RM3.50", hot: 2.50, cold: 3.50 },
+      { id: "d23", cat: "drinks", icon: "🧊", name: "Sirap (Sejuk)", desc: "Chilled rose syrup", price: 2.00 },
+      { id: "d24", cat: "drinks", icon: "🧊", name: "Sirap Limau (Sejuk)", desc: "Rose syrup with lime", price: 3.00 },
+      { id: "d25", cat: "drinks", icon: "🧊", name: "Chinese Teh (Sejuk)", desc: "Iced Chinese tea", price: 0.50 }
     ];
 
     const categoryNames = {
@@ -506,14 +498,6 @@
       rice: "Nasi & Rojak",
       signature: "Ilsah Signature",
       drinks: "Minuman Panas & Sejuk"
-    };
-
-    const fallbackIcons = {
-      chicken: "🍗",
-      burger: "🍔",
-      rice: "🍛",
-      signature: "🍹",
-      drinks: "🥤"
     };
 
     let activeCategory = "all";
@@ -562,16 +546,11 @@
             `;
           }
 
-          const icon = fallbackIcons[item.cat] || "🍽️";
-          const mediaHTML = item.img
-            ? `<img class="item-thumb" src="${encodeURI(item.img)}" alt="${item.name}" onerror="this.outerHTML='<div class=\\'item-emoji\\'>${icon}</div>'">`
-            : `<div class="item-emoji">${icon}</div>`;
-
           card.innerHTML = `
             <div class="item-left">
-              ${mediaHTML}
+              <div class="item-emoji">${item.icon || "🍽️"}</div>
               <div class="item-info">
-              <h3>${item.name}</h3>
+                <h3>${item.name}</h3>
                 <div class="item-desc">${item.desc}</div>
                 <div class="item-price">${priceDisplay}</div>
               </div>
@@ -628,7 +607,7 @@
         const item = cart[name];
         return `
           <div class="cart-row">
-            <div>
+          <div>
               <strong>${name}</strong>
               <div style="color:var(--accent);font-size:0.82rem;">RM ${(item.price * item.qty).toFixed(2)}</div>
             </div>
