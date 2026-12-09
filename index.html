@@ -78,6 +78,49 @@
       border-radius: 8px;
     }
 
+    button.info-pill {
+      color: #d1d5db;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    button.info-pill:active {
+      transform: scale(0.98);
+    }
+
+    .hours-panel {
+      display: none;
+      max-width: 420px;
+      margin: 12px auto 0;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 0.84rem;
+    }
+
+    .hours-panel.open {
+      display: block;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--card-border);
+      color: var(--muted);
+    }
+
+    .hours-row:last-child {
+      border-bottom: none;
+    }
+
+    .hours-row.today {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
     .controls {
       position: sticky;
       top: 0;
@@ -159,30 +202,60 @@
       background: var(--card);
       border: 1px solid var(--card-border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
     }
 
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .item-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--card-border);
+      flex-shrink: 0;
+      background: #222630;
+    }
+
+    .item-emoji {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: #222630;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
     .item-info h3 {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: #fff;
     }
 
     .item-desc {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
       margin-top: 2px;
     }
 
     .item-price {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--accent);
-      margin-top: 6px;
+      margin-top: 5px;
     }
 
     .actions {
@@ -197,10 +270,10 @@
       background: var(--accent);
       color: #111827;
       border: none;
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -360,8 +433,11 @@
     <h1>WARUNG ILSAH & CATERING</h1>
     <div class="subtitle">Crispy Chicken • Burgers • Nasi & Drinks</div>
     <div class="info-bar">
-      <div class="info-pill">🕘 9:00 AM – 9:00 PM</div>
+      <button type="button" class="info-pill" id="hoursToggle" aria-expanded="false">🕘 9:00 AM – 9:00 PM ▾</button>
       <div class="info-pill">📍 Taman Sri Ontoros, Kemabong</div>
+    </div>
+    <div class="hours-panel" id="hoursPanel">
+      <div id="weeklyHoursList"></div>
     </div>
   </header>
 
@@ -415,12 +491,112 @@
 
     const menuItems = [
       // Crispy Chicken
-      { id: "c1", cat: "chicken", name: "Ayam Gunting IFC", desc: "Large crispy fried chicken cutlets", price: 11.00 },
-      { id: "c2", cat: "chicken", name: "Ayam Goreng (Drumstick)", desc: "Crispy golden fried drumstick", price: 3.80 },
-      { id: "c3", cat: "chicken", name: "Ayam Goreng (Thigh)", desc: "Juicy crispy fried thigh", price: 4.80 },
+      { id: "c1", cat: "chicken", img: "Screenshot_20261210-004343~2.jpg", name: "Ayam Gunting IFC", desc: "Large crispy fried chicken cutlets", price: 11.00 },
+      { id: "c2", cat: "chicken", img: "Screenshot_20261210-004407~2.jpg", name: "Ayam Goreng (Drumstick)", desc: "Crispy golden fried drumstick", price: 3.80 },
+      { id: "c3", cat: "chicken", img: "Screenshot_20261210-004425~2.jpg", name: "Ayam Goreng (Thigh)", desc: "Juicy crispy fried thigh", price: 4.80 },
 
       // Nasi & Rojak
-      { id: "r1", cat: "rice", name: "Nasi Ayam Crispy", desc: "Crispy chicken + sambal goreng padu", price: 9.50 },
+      { id: "r1", cat: "rice", img: "Screenshot_20261210-004436~2.jpg", name: "Nasi Ayam Crispy", desc: "Crispy chicken + sambal goreng padu", price: 9.50 },
+      { id: "r2", cat: "rice", img: "Screenshot_20261210-004442~2.jpg", name: "Nasi Lemak Biasa", desc: "Fragrant coconut rice with sambal padu", price: 6.00 },
+      { id: "r3", cat: "rice", img: "Screenshot_20261210-004446~2.jpg", name: "Nasi Lemak Ayam Goreng", desc: "Nasi lemak served with crispy fried chicken", price: 9.50 },
+      { id: "r4", cat: "rice", img: "Screenshot_20261210-004455~2.jpg", name: "Ayam Penyet Sambal Belacan", desc: "Smashed fried chicken with spicy sambal belacan", price: 13.00 },
+      { id: "r5", cat: "rice", img: "Screenshot_20261210-004501~2.jpg", name: "Rojak Mee", desc: "Classic rojak mee with crispy chicken", price: 8.00 },
+
+      // Burgers
+      { id: "b1", cat: "burger", img: "Screenshot_20261210-004401~2.jpg", name: "Burger Klasik - Benjo", desc: "Biasa RM4.00 | Special RM5.00", variants: [{ label: "+ Biasa", price: 4.00 }, { label: "+ Special", price: 5.00 }] },
+      { id: "b2", cat: "burger", img: "Screenshot_20261210-004401~2.jpg", name: "Burger Klasik - Ayam", desc: "Biasa RM5.00 | Special RM6.50 | Double RM8.50", variants: [{ label: "+ Biasa", price: 5.00 }, { label: "+ Special", price: 6.50 }, { label: "+ Double", price: 8.50 }] },
+      { id: "b3", cat: "burger", img: "Screenshot_20261210-004401~2.jpg", name: "Burger Klasik - Daging", desc: "Biasa RM5.00 | Special RM6.50 | Double RM8.50", variants: [{ label: "+ Biasa", price: 5.00 }, { label: "+ Special", price: 6.50 }, { label: "+ Double", price: 8.50 }] },
+      { id: "b4", cat: "burger", img: "Screenshot_20261210-004348~2.jpg", name: "Burger Ayam Crispy", desc: "Regular RM7.00 | Double RM9.00 | Special RM12.00", variants: [{ label: "+ Regular", price: 7.00 }, { label: "+ Double", price: 9.00 }, { label: "+ Special", price: 12.00 }] },
+      { id: "b5", cat: "burger", name: "Add On: Cheese Sauce", desc: "Extra creamy cheese sauce for any burger", price: 1.00 },
+
+      // Ilsah Signature Drinks
+      { id: "s1", cat: "signature", img: "Screenshot_20261210-004528~2.jpg", name: "Mojito", desc: "Refreshing signature cooler", price: 5.50 },
+      { id: "s2", cat: "signature", img: "Screenshot_20261210-004528~2.jpg", name: "Calamansi Soda", desc: "Zesty calamansi sparkling drink", price: 5.00 },
+      { id: "s3", cat: "signature", img: "Screenshot_20261210-004528~2.jpg", name: "Grape Soda", desc: "Chilled sparkling grape", price: 5.00 },
+      { id: "s4", cat: "signature", img: "Screenshot_20261210-004528~2.jpg", name: "Orange Soda", desc: "Chilled sparkling orange", price: 5.00 },
+      { id: "s5", cat: "signature", img: "Screenshot_20261210-004528~2.jpg", name: "Milo Cincau Kaw", desc: "Rich Milo topped with grass jelly", price: 5.00 },
+
+      // Minuman (Hot & Cold)
+      { id: "d1", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Kopi", desc: "Panas RM2.50 | Sejuk RM3.50", hot: 2.50, cold: 3.50 },
+      { id: "d2", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Kopi 'O'", desc: "Panas RM2.00 | Sejuk RM3.00", hot: 2.00, cold: 3.00 },
+      { id: "d3", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Teh", desc: "Panas RM2.50 | Sejuk RM3.50", hot: 2.50, cold: 3.50 },
+      { id: "d4", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Teh 'O'", desc: "Panas RM2.00 | Sejuk RM2.50", hot: 2.00, cold: 2.50 },
+      { id: "d5", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Teh Tarik", desc: "Panas RM2.50 | Sejuk RM3.50", hot: 2.50, cold: 3.50 },
+      { id: "d6", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Teh 'C'", desc: "Panas RM2.50 | Sejuk RM3.00", hot: 2.50, cold: 3.00 },
+      { id: "d7", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Teh Halia", desc: "Panas RM3.00", hot: 3.00 },
+      { id: "d8", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Nescafe 'O'", desc: "Panas RM2.00 | Sejuk RM3.00", hot: 2.00, cold: 3.00 },
+      { id: "d9", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Nescafe", desc: "Panas RM2.50 | Sejuk RM3.50", hot: 2.50, cold: 3.50 },
+      { id: "d10", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Nestum", desc: "Panas RM3.00 | Sejuk RM3.50", hot: 3.00, cold: 3.50 },
+      { id: "d11", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Horlicks", desc: "Panas RM3.00 | Sejuk RM3.50", hot: 3.00, cold: 3.50 },
+      { id: "d12", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Milo 'O'", desc: "Panas RM2.50 | Sejuk RM3.00", hot: 2.50, cold: 3.00 },
+      { id: "d13", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Milo", desc: "Panas RM3.00 | Sejuk RM3.50", hot: 3.00, cold: 3.50 },
+      { id: "d14", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Cincau (Sejuk)", desc: "Chilled grass jelly drink", price: 3.00 },
+      { id: "d15", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Cincau Susu (Sejuk)", desc: "Grass jelly with milk", price: 3.50 },
+      { id: "d16", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Bandung (Sejuk)", desc: "Rose syrup milk drink", price: 3.00 },
+      { id: "d17", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Bandung Cincau (Sejuk)", desc: "Bandung with grass jelly", price: 3.50 },
+      { id: "d18", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Bandung Laici (Sejuk)", desc: "Bandung with lychee", price: 3.50 },
+      { id: "d19", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Bandung Special (Sejuk)", desc: "Special house bandung", price: 4.00 },
+      { id: "d20", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Lemon", desc: "Panas RM2.50 | Sejuk RM3.00", hot: 2.50, cold: 3.00 },
+      { id: "d21", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Lemon Sui", desc: "Panas RM3.00 | Sejuk RM3.50", hot: 3.00, cold: 3.50 },
+      { id: "d22", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Kitchai", desc: "Panas RM2.50 | Sejuk RM3.50", hot: 2.50, cold: 3.50 },
+      { id: "d23", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Sirap (Sejuk)", desc: "Chilled rose syrup", price: 2.00 },
+      { id: "d24", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Sirap Limau (Sejuk)", desc: "Rose syrup with lime", price: 3.00 },
+      { id: "d25", cat: "drinks", img: "Screenshot_20261210-004524~2.jpg", name: "Chinese Teh (Sejuk)", desc: "Iced Chinese tea", price: 0.50 }
+    ];
+
+    const categoryNames = {
+      chicken: "Crispy Chicken",
+      burger: "Burgers & Add-Ons",
+      rice: "Nasi & Rojak",
+      signature: "Ilsah Signature",
+      drinks: "Minuman Panas & Sejuk"
+    };
+
+    const fallbackIcons = {
+      chicken: "🍗",
+      burger: "🍔",
+      rice: "🍛",
+      signature: "🍹",
+      drinks: "🥤"
+    };
+
+    let activeCategory = "all";
+    let searchQuery = "";
+    let cart = {};
+
+    function renderMenu() {
+      const container = document.getElementById("menuContainer");
+      container.innerHTML = "";
+
+      const categoriesToRender = activeCategory === "all"
+        ? ["chicken", "burger", "rice", "signature", "drinks"]
+        : [activeCategory];
+
+      categoriesToRender.forEach(cat => {
+        const filtered = menuItems.filter(item =>
+          item.cat === cat &&
+          (item.name.toLowerCase().includes(searchQuery) || item.desc.toLowerCase().includes(searchQuery))
+        );
+
+        if (filtered.length === 0) return;
+
+        const section = document.createElement("section");
+        section.innerHTML = `<div class="section-title"><span>${categoryNames[cat]}</span></div>`;
+
+        const grid = document.createElement("div");
+        grid.className = "menu-grid";
+
+        filtered.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "card";
+
+          let priceDisplay = "";
+          let buttonsHTML = "";
+
+          if (item.variants) {
+            priceDisplay = `From RM ${item.variants[0].price.toFixed(2)}`;
+            buttonsHTML = item.variants.map(v =>
+              `<button class="btn-add" onclick="addToCart('${item.name} (${v.label.replace('+ ', '')})', ${v.price})">${v.label} • RM${v.priicken + sambal goreng padu", price: 9.50 },
       { id: "r2", cat: "rice", name: "Nasi Lemak Biasa", desc: "Fragrant coconut rice with sambal padu", price: 6.00 },
       { id: "r3", cat: "rice", name: "Nasi Lemak Ayam Goreng", desc: "Nasi lemak served with crispy fried chicken", price: 9.50 },
       { id: "r4", cat: "rice", name: "Ayam Penyet Sambal Belacan", desc: "Smashed fried chicken with spicy sambal belacan", price: 13.00 },
