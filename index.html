@@ -597,3 +597,162 @@
             priceDisplay = `From RM ${item.variants[0].price.toFixed(2)}`;
             buttonsHTML = item.variants.map(v =>
               `<button class="btn-add" onclick="addToCart('${item.name} (${v.label.replace('+ ', '')})', ${v.price})">${v.label} • RM${v.pri
+
+                                                                                                                                       
+                                                                                                                                                  `).join("");
+          } else if (item.hot && item.cold) {
+            priceDisplay = `Panas RM ${item.hot.toFixed(2)} | Sejuk RM ${item.cold.toFixed(2)}`;
+            buttonsHTML = `
+              <button class="btn-add" onclick="addToCart('${item.name} (Panas)', ${item.hot})">+ Panas RM${item.hot.toFixed(2)}</button>
+              <button class="btn-add secondary" onclick="addToCart('${item.name} (Sejuk)', ${item.cold})">+ Sejuk RM${item.cold.toFixed(2)}</button>
+            `;
+          } else if (item.hot) {
+            priceDisplay = `RM ${item.hot.toFixed(2)}`;
+            buttonsHTML = `<button class="btn-add" onclick="addToCart('${item.name} (Panas)', ${item.hot})">+ Add</button>`;
+          } else {
+            priceDisplay = `RM ${item.price.toFixed(2)}`;
+            buttonsHTML = `<button class="btn-add" onclick="addToCart('${item.name}', ${item.price})">+ Add</button>`;
+          }
+
+          const mediaHTML = item.img
+            ? `<img class="item-thumb" src="${encodeURI(item.img)}" alt="${item.name}" onerror="this.outerHTML='<div class=\\'item-emoji\\'>${fallbackIcons[item.cat] || '🍽️'}</div>'">`
+            : `<div class="item-emoji">${fallbackIcons[item.cat] || "🍽️"}</div>`;
+
+          card.innerHTML = `
+            <div class="item-left">
+              ${mediaHTML}
+              <div class="item-info">
+                <h3>${item.name}</h3>
+                <div class="item-desc">${item.desc}</div>
+                <div class="item-price">${priceDisplay}</div>
+              </div>
+            </div>
+            <div class="actions">${buttonsHTML}</div>
+          `;
+          grid.appendChild(card);
+        });
+
+        section.appendChild(grid);
+        container.appendChild(section);
+      });
+    }
+
+    function addToCart(name, price) {
+      if (!cart[name]) {
+        cart[name] = { price, qty: 0 };
+      }
+      cart[name].qty += 1;
+      updateCartUI();
+    }
+
+    function changeQty(name, delta) {
+      if (!cart[name]) return;
+      cart[name].qty += delta;
+      if (cart[name].qty <= 0) {
+        delete cart[name];
+      }
+      updateCartUI();
+      renderModalList();
+    }
+
+    function clearCart() {
+      cart = {};
+      updateCartUI();
+      renderModalList();
+    }
+
+    function updateCartUI() {
+      let totalItems = 0;
+      let totalPrice = 0;
+
+      Object.values(cart).forEach(entry => {
+        totalItems += entry.qty;
+        totalPrice += entry.price * entry.qty;
+      });
+
+      document.getElementById("cartCount").textContent = `${totalItems} item${totalItems === 1 ? "" : "s"} selected`;
+      document.getElementById("cartTotal").textContent = `RM ${totalPrice.toFixed(2)}`;
+    }
+
+    function renderModalList() {
+      const list = document.getElementById("cartItemsList");
+      const keys = Object.keys(cart);
+
+      if (keys.length === 0) {
+        list.innerHTML = `<p style="color:var(--muted);padding:12px 0;">No items added yet. Tap + on any menu item to start your order.</p>`;
+        return;
+      }
+
+      list.innerHTML = keys.map(name => {
+        const item = cart[name];
+        return `
+          <div class="cart-row">
+            <div>
+              <strong>${name}</strong>
+              <div style="color:var(--accent);font-size:0.82rem;">RM ${(item.price * item.qty).toFixed(2)}</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty('${name.replace(/'/g, "\\'")}', -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty('${name.replace(/'/g, "\\'")}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleModal(open) {
+      const modal = document.getElementById("cartModal");
+      if (open) {
+        renderModalList();
+        modal.classList.add("open");
+      } else {
+        modal.classList.remove("open");
+      }
+    }
+
+    function sendWhatsApp() {
+      const keys = Object.keys(cart);
+      if (keys.length === 0) {
+        alert("Please select at least one item from the menu first!");
+        return;
+      }
+
+      let message = "Assalamualaikum Warung Ilsah, saya ingin membuat pesanan:\n\n";
+      let total = 0;
+
+      keys.forEach(name => {
+        const entry = cart[name];
+        const sub = entry.price * entry.qty;
+        total += sub;
+        message += `• ${entry.qty}x ${name} (RM ${sub.toFixed(2)})\n`;
+      });
+
+      message += `\n*Jumlah Anggaran: RM ${total.toFixed(2)}*\nTerima kasih!`;
+
+      const url = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderMenu();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      renderMenu();
+    });
+
+    const weeklyHours = [
+      { day: "Monday", hours: "9:00 AM – 9:00 PM" },
+      { day: "Tuesday", hours: "9:00 AM – 9:00 PM" },
+      { day: "Wednesday", hours: "9:00 AM – 9:00 PM" },
+      { day: "Thursday", hours: "9:00 AM – 9:00 PM" },
+      { day: "Friday", hours: "9:00 AM – 9:00 PM" },
+      { day: "Saturday", hours: "
+        
