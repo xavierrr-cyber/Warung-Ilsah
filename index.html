@@ -608,8 +608,54 @@
       }).join("");
     }
 
-    function toggleModal(open) {
+        function toggleModal(open) {
       const modal = document.getElementById("cartModal");
       if (open) {
         renderModalList();
- 
+        modal.classList.add("open");
+      } else {
+        modal.classList.remove("open");
+      }
+    }
+
+    function sendWhatsApp() {
+      const keys = Object.keys(cart);
+      if (keys.length === 0) {
+        alert("Please select at least one item from the menu first!");
+        return;
+      }
+
+      let message = "Assalamualaikum Warung Ilsah, saya ingin membuat pesanan:\n\n";
+      let total = 0;
+
+      keys.forEach(name => {
+        const entry = cart[name];
+        const sub = entry.price * entry.qty;
+        total += sub;
+        message += `• ${entry.qty}x ${name} (RM ${sub.toFixed(2)})\n`;
+      });
+
+      message += `\n*Jumlah Anggaran: RM ${total.toFixed(2)}*\nTerima kasih!`;
+
+      const url = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderMenu();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      renderMenu();
+    });
+
+    renderMenu();
+  </script>
+</body>
+</html>
